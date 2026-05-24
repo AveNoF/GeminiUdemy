@@ -1,0 +1,4 @@
+/* ホストの位置はインライン指定。Udemy 側のスタイル干渉を抑える最小限のみ */
+#udemy-gemini-bridge-host {
+  font: inherit;
+}

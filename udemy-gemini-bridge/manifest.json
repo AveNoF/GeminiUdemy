@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Udemy Exam Master with Gemini",
+  "version": "1.2.1",
+  "description": "Udemyの演習からGeminiへリクエストし、ヒント・解説・類題を同一画面で学習できます",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": [
+    "https://www.udemy.com/*",
+    "https://gemini.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.udemy.com/*"],
+      "js": ["udemy_script.js"],
+      "css": ["styles.css"]
+    },
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["gemini_script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
